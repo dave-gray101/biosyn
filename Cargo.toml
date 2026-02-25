@@ -1,0 +1,18 @@
+[package]
+name = "biosyn"
+version = "0.1.0"
+edition = "2024"
+authors = ["Dave Lee <dave@gray101.com>"]
+description = "Mad Science Crate for working with [`syn`](https://crates.io/crates/syn)"
+repository = "https://github.com/dave-gray101/biosyn"
+license = "MIT"
+
+[dependencies]
+syn = { version = "2.0.115", features = ["full"] }
+split_by_discriminant = { version = "0.3.1", features = ["indexmap"], optional = true }
+indexmap = { version = "1", optional = true }
+proc-macro2 = "1.0.106"
+
+[features]
+default = ["split_by_discriminant"]
+split_by_discriminant = ["dep:split_by_discriminant", "dep:indexmap"]
